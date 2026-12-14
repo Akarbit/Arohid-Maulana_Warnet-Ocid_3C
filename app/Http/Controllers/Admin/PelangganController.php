@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class PelangganController extends Controller
 {
-    // Daftar + pencarian (nama / no HP) + pagination
     public function index(Request $request)
     {
         $pelanggan = Pelanggan::query()
@@ -54,7 +53,6 @@ class PelangganController extends Controller
 
     public function destroy(Pelanggan $pelanggan)
     {
-        // Pelanggan yang sudah punya riwayat penyewaan tidak boleh dihapus
         if ($pelanggan->penyewaan()->exists()) {
             return back()->with('error', 'Pelanggan tidak bisa dihapus karena sudah punya riwayat penyewaan.');
         }

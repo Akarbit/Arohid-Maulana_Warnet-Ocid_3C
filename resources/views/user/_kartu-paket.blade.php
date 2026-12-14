@@ -1,4 +1,3 @@
-{{-- Kartu satu paket. Dipakai di beranda dan katalog. Variabel: $item (Paket) --}}
 <div class="col-lg-4 col-md-6 mb-4">
     <div class="card shadow-sm h-100 kartu-paket">
         <img src="{{ $item->gambar_url }}" class="card-img-top" alt="{{ $item->nama_paket }}">

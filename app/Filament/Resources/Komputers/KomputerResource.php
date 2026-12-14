@@ -35,7 +35,6 @@ class KomputerResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
         ];
     }
 

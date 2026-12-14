@@ -11,7 +11,6 @@
             </a>
         </div>
         <div class="card-body">
-            {{-- Form pencarian: kata kunci ikut di URL (?q=...) --}}
             <form method="GET" action="{{ route('admin.pelanggan.index') }}" class="form-inline mb-3">
                 <input type="text" name="q" value="{{ request('q') }}" class="form-control mr-2"
                     placeholder="Cari nama atau nomor HP">

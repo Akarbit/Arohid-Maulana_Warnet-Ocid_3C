@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Storage;
 
 class PaketController extends Controller
 {
-    // Daftar paket + pencarian + filter tipe + pagination
     public function index(Request $request)
     {
         $paket = Paket::with('tipePc')
@@ -73,7 +72,6 @@ class PaketController extends Controller
 
     public function destroy(Paket $paket)
     {
-        // Relasi detail penjualan cascade: menghapus paket akan menghapus riwayat penjualannya.
         if ($paket->details()->exists() || $paket->bookings()->exists()) {
             return back()->with('error', 'Paket tidak bisa dihapus karena sudah ada di riwayat penjualan. Ubah stoknya menjadi 0 jika tidak dijual lagi.');
         }

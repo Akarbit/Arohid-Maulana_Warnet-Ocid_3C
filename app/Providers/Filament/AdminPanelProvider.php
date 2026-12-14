@@ -26,8 +26,6 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('admin')
-            // Diubah dari 'admin' ke 'filament' supaya tidak bentrok dengan
-            // halaman admin Blade di /admin/...
             ->path('filament')
             ->login()
             ->colors([

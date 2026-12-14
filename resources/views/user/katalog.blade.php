@@ -6,7 +6,6 @@
     <section class="container mt-4">
         <h3 class="font-weight-bold text-gray-800 mb-3">Paket Billing</h3>
 
-        {{-- Pencarian + filter tipe: kata kunci ikut di URL (?q=&tipe=) --}}
         <form method="GET" action="{{ route('paket.katalog') }}" class="form-inline mb-4">
             <input type="text" name="q" value="{{ request('q') }}" class="form-control mr-2 mb-2"
                 placeholder="Cari nama paket">

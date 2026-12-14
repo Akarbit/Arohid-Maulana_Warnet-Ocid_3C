@@ -11,40 +11,54 @@ class Booking extends Model
     protected $table = 'booking';
 
     protected $fillable = [
-        'penjualan_id', 'user_id', 'komputer_id', 'paket_id',
-        'waktu_datang', 'waktu_mulai', 'waktu_selesai',
-        'durasi_jam', 'total_bayar', 'status',
+        'penjualan_id',
+        'user_id',
+        'komputer_id',
+        'paket_id',
+        'waktu_datang',
+        'waktu_mulai',
+        'waktu_selesai',
+        'durasi_jam',
+        'total_bayar',
+        'status',
     ];
 
     protected function casts(): array
     {
         return [
-            'waktu_datang'  => 'datetime',
-            'waktu_mulai'   => 'datetime',
+            'waktu_datang' => 'datetime',
+            'waktu_mulai' => 'datetime',
             'waktu_selesai' => 'datetime',
         ];
     }
 
-    public function penjualan() { return $this->belongsTo(Penjualan::class, 'penjualan_id'); }
-    public function user()      { return $this->belongsTo(User::class)->withTrashed(); }
-    public function komputer()  { return $this->belongsTo(Komputer::class, 'komputer_id'); }
-    public function paket()     { return $this->belongsTo(Paket::class, 'paket_id'); }
+    public function penjualan()
+    {
+        return $this->belongsTo(Penjualan::class, 'penjualan_id');
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class)->withTrashed();
+    }
+    public function komputer()
+    {
+        return $this->belongsTo(Komputer::class, 'komputer_id');
+    }
+    public function paket()
+    {
+        return $this->belongsTo(Paket::class, 'paket_id');
+    }
 
-    // Warna badge Bootstrap per status (dipanggil sebagai $booking->status_badge)
     public function getStatusBadgeAttribute(): string
     {
         return match ($this->status) {
             'menunggu' => 'warning',
             'berjalan' => 'primary',
-            'selesai'  => 'secondary',
-            default    => 'danger',
+            'selesai' => 'secondary',
+            default => 'danger',
         };
     }
 
-    /**
-     * Cek apakah PC sudah terpakai pada rentang waktu tertentu:
-     * oleh booking lain (menunggu / berjalan) atau penyewaan walk-in yang masih berjalan.
-     */
     public static function bentrok(int $komputerId, Carbon $awal, Carbon $akhir): bool
     {
         $adaBooking = static::where('komputer_id', $komputerId)
@@ -64,17 +78,12 @@ class Booking extends Model
             ->exists();
     }
 
-    /**
-     * Batalkan booking yang masih "menunggu":
-     * stok paket dikembalikan dan nilai penjualannya dikurangi.
-     * Dipakai oleh user (batal sendiri) maupun admin.
-     */
     public function batalkan(): bool
     {
         return DB::transaction(function () {
             $booking = static::lockForUpdate()->find($this->id);
 
-            if (! $booking || $booking->status !== 'menunggu') {
+            if (!$booking || $booking->status !== 'menunggu') {
                 return false;
             }
 
@@ -90,7 +99,7 @@ class Booking extends Model
                     $detail->delete();
                 } else {
                     $detail->update([
-                        'qty'      => $detail->qty - 1,
+                        'qty' => $detail->qty - 1,
                         'subtotal' => $detail->subtotal - $booking->total_bayar,
                     ]);
                 }
@@ -99,7 +108,7 @@ class Booking extends Model
             $sisa = max(0, $penjualan->total_bayar - $booking->total_bayar);
             $penjualan->update([
                 'total_bayar' => $sisa,
-                'status'      => $sisa === 0 ? 'Dibatalkan' : $penjualan->status,
+                'status' => $sisa === 0 ? 'Dibatalkan' : $penjualan->status,
             ]);
 
             return true;

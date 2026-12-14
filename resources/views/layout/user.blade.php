@@ -8,7 +8,6 @@
 
     <link href="{{ asset('assetsAdmin/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet">
-    {{-- sb-admin-2.min.css sudah memuat seluruh Bootstrap 4 --}}
     <link href="{{ asset('assetsAdmin/css/sb-admin-2.min.css') }}" rel="stylesheet">
 
     <style>
@@ -59,7 +58,6 @@
                 </ul>
 
                 <ul class="navbar-nav ml-auto align-items-lg-center">
-                    {{-- Tamu: Masuk / Daftar --}}
                     @guest
                         <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Masuk</a></li>
                         <li class="nav-item ml-lg-2">
@@ -68,7 +66,6 @@
                     @endguest
 
                     @auth
-                        {{-- User biasa: keranjang --}}
                         @if (! Auth::user()->isAdmin())
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('keranjang.index') }}">
@@ -125,7 +122,6 @@
     <script src="{{ asset('assetsAdmin/vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assetsAdmin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script>
-        // JavaScript: pesan sukses hilang sendiri setelah 4 detik
         $(function () {
             setTimeout(function () { $('.auto-dismiss').alert('close'); }, 4000);
         });

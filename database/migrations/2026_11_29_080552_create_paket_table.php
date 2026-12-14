@@ -6,27 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
 {
     Schema::create('paket', function (Blueprint $table) {
         $table->id();
         $table->foreignId('tipe_pc_id')->constrained('tipe_pc')->cascadeOnDelete();
-        $table->string('nama_paket', 100); // Paket Reguler 1 Jam, Paket Malam VIP, dll
+        $table->string('nama_paket', 100);
         $table->unsignedInteger('durasi_jam');
         $table->unsignedInteger('harga');
-        $table->unsignedInteger('stok')->default(10); // Berkurang saat pengunjung checkout
+        $table->unsignedInteger('stok')->default(10);
         $table->string('gambar')->nullable();
         $table->timestamps();
     });
 }
 
-
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('paket');

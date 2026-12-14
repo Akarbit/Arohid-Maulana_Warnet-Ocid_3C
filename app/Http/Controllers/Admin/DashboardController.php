@@ -25,7 +25,6 @@ class DashboardController extends Controller
         $bookingMenunggu = Booking::where('status', 'menunggu')->count();
         $bookingBerjalan = Booking::where('status', 'berjalan')->count();
 
-        // Penjualan yang dibatalkan tidak dihitung sebagai pendapatan
         $sah = Penjualan::where('status', '!=', 'Dibatalkan');
 
         $totalPenjualan     = (clone $sah)->count();
@@ -34,7 +33,6 @@ class DashboardController extends Controller
             ->whereMonth('created_at', now()->month)
             ->sum('total_bayar');
 
-        // Paket dengan stok menipis (<= 5) supaya admin cepat menambah stok
         $stokMenipis = Paket::where('stok', '<=', 5)->orderBy('stok')->take(5)->get();
 
         $penjualanTerbaru = Penjualan::with('user')->latest()->take(5)->get();

@@ -33,9 +33,6 @@ class ProfileController extends Controller
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 
-    /**
-     * Hapus akun memakai soft delete: riwayat penjualan & booking tetap ada.
-     */
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
@@ -44,12 +41,10 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
-        // Admin terakhir tidak boleh dihapus
         if ($user->isAdmin() && User::where('role', 'admin')->count() <= 1) {
             return back()->with('error', 'Akun tidak bisa dihapus karena ini satu-satunya admin.');
         }
 
-        // Booking yang masih aktif harus diselesaikan / dibatalkan dulu
         $adaBookingAktif = Booking::where('user_id', $user->id)
             ->whereIn('status', ['menunggu', 'berjalan'])
             ->exists();
@@ -60,13 +55,12 @@ class ProfileController extends Controller
 
         Auth::logout();
 
-        // Email diganti supaya bisa dipakai mendaftar lagi
         $user->forceFill([
             'email' => "terhapus{$user->id}@akun.invalid",
             'no_hp' => null,
         ])->save();
 
-        $user->delete(); // soft delete: hanya mengisi deleted_at
+        $user->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

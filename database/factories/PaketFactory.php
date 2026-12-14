@@ -6,9 +6,6 @@ use App\Models\Paket;
 use App\Models\TipePc;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends Factory<Paket>
- */
 class PaketFactory extends Factory
 {
     public function definition(): array

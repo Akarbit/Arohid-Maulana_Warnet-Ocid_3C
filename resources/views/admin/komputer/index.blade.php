@@ -11,7 +11,6 @@
             </a>
         </div>
         <div class="card-body">
-            {{-- Cari berdasarkan tipe PC + filter status: ikut di URL (?q=&status=) --}}
             <form method="GET" action="{{ route('admin.komputer.index') }}" class="form-inline mb-3">
                 <input type="text" name="q" value="{{ request('q') }}" class="form-control mr-2 mb-2"
                     placeholder="Cari tipe PC (Reguler / VIP / Gaming Pro)" style="min-width: 280px;">

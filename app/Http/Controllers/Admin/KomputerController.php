@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\Storage;
 
 class KomputerController extends Controller
 {
-    // Daftar + pencarian TIPE PC (?q=Reguler / VIP / Gaming) + filter status + pagination
     public function index(Request $request)
     {
         $komputer = Komputer::with('tipePc')
@@ -37,7 +36,6 @@ class KomputerController extends Controller
     {
         $data = $this->validasi($request);
 
-        // Upload foto: disimpan di storage/app/public/komputer
         if ($request->hasFile('gambar')) {
             $data['gambar'] = $request->file('gambar')->store('komputer', 'public');
         }

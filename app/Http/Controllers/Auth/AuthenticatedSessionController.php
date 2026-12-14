@@ -16,11 +16,6 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login');
     }
 
-    /**
-     * Proses login. Setelah berhasil, arahkan sesuai ROLE:
-     *  - admin -> /admin/dashboard
-     *  - user  -> halaman yang tadi dituju (intended) atau beranda
-     */
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();

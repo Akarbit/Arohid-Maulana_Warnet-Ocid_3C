@@ -77,7 +77,7 @@
                 <div class="card-body">
                     <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Booking Menunggu</div>
                     <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $bookingMenunggu }} Booking</div>
-                    <a href="{{ route('admin.booking.index', ['status' => 'menunggu']) }}" class="small">Lihat &amp; aktifkan</a>
+                    <a href="{{ route('admin.penyewaan.index') }}" class="small">Lihat &amp; aktifkan</a>
                 </div>
             </div>
         </div>

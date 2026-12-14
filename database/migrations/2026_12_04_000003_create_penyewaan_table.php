@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('penyewaan', function (Blueprint $table) {
             $table->id();
-            // restrictOnDelete: pelanggan/komputer yang punya riwayat sewa tidak bisa dihapus
+
             $table->foreignId('pelanggan_id')->constrained('pelanggan')->restrictOnDelete();
             $table->foreignId('komputer_id')->constrained('komputer')->restrictOnDelete();
             $table->unsignedInteger('durasi_jam');

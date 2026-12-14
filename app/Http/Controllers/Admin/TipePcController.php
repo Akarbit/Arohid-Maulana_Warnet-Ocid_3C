@@ -48,8 +48,6 @@ class TipePcController extends Controller
 
     public function destroy(TipePc $tipePc)
     {
-        // Relasi di database cascade: menghapus tipe akan ikut menghapus PC & paket.
-        // Karena itu dicegah selama masih dipakai.
         if ($tipePc->komputer()->exists() || $tipePc->paket()->exists()) {
             return back()->with('error', 'Tipe PC tidak bisa dihapus karena masih dipakai oleh komputer atau paket.');
         }

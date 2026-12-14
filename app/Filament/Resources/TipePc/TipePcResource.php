@@ -35,7 +35,6 @@ class TipePcResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
         ];
     }
 

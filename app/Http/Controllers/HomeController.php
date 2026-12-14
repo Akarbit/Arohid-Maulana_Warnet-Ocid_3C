@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    // Halaman utama pengunjung
     public function beranda()
     {
         $paketPilihan = Paket::with('tipePc')
@@ -22,7 +21,6 @@ class HomeController extends Controller
         return view('user.beranda', compact('paketPilihan', 'tipePc'));
     }
 
-    // Katalog paket + pencarian (?q=) + filter tipe (?tipe=) + pagination
     public function katalog(Request $request)
     {
         $paket = Paket::with('tipePc')

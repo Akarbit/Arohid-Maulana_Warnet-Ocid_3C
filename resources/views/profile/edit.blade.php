@@ -1,4 +1,3 @@
-{{-- Satu halaman profil untuk admin DAN user: layout dipilih berdasarkan role --}}
 @extends(Auth::user()->isAdmin() ? 'layout.admin' : 'layout.user')
 
 @section('title', 'Profil Saya')
@@ -17,7 +16,6 @@
         @endif
 
         <div class="row">
-            {{-- Data profil --}}
             <div class="col-lg-6 mb-4">
                 <div class="card shadow h-100">
                     <div class="card-header py-3">
@@ -68,7 +66,6 @@
                 </div>
             </div>
 
-            {{-- Ganti password --}}
             <div class="col-lg-6 mb-4">
                 <div class="card shadow h-100">
                     <div class="card-header py-3">
@@ -109,7 +106,6 @@
                 </div>
             </div>
 
-            {{-- Hapus akun --}}
             <div class="col-12 mb-4">
                 <div class="card shadow border-danger">
                     <div class="card-header py-3">

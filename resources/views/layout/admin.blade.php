@@ -60,13 +60,6 @@
             <hr class="sidebar-divider">
             <div class="sidebar-heading">Transaksi</div>
 
-            <li class="nav-item {{ request()->routeIs('admin.booking.*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('admin.booking.index') }}">
-                    <i class="fas fa-fw fa-calendar-check"></i>
-                    <span>Booking</span>
-                </a>
-            </li>
-
             <li class="nav-item {{ request()->routeIs('admin.penyewaan.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('admin.penyewaan.index') }}">
                     <i class="fas fa-fw fa-play-circle"></i>
@@ -183,7 +176,6 @@
     <script src="{{ asset('assetsAdmin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('assetsAdmin/js/sb-admin-2.min.js') }}"></script>
     <script>
-        // JavaScript: pesan sukses hilang sendiri setelah 4 detik
         $(function () {
             setTimeout(function () { $('.auto-dismiss').alert('close'); }, 4000);
         });

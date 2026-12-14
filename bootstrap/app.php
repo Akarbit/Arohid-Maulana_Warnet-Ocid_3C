@@ -18,20 +18,14 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
         ]);
 
-        // User yang sudah login lalu membuka /login atau /register
-        // dialihkan ke /dashboard, lalu dibelokkan sesuai role.
         $middleware->redirectUsersTo('/dashboard');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // 419 Page Expired: token CSRF kedaluwarsa / tidak cocok.
-        // Biasanya terjadi karena dua tab memakai session yang sama
-        // (login di tab lain mengganti token), atau session sudah habis.
         $exceptions->render(function (HttpException $e, $request) {
             if ($e->getStatusCode() !== 419) {
                 return null;
             }
 
-            // Logout dengan token basi tetap dianggap logout biasa
             if ($request->routeIs('logout')) {
                 Auth::guard('web')->logout();
                 $request->session()->invalidate();

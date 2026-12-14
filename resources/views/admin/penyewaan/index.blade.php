@@ -65,7 +65,6 @@
         </div>
     </div>
 
-    {{-- Daftar penyewaan --}}
     <div class="card shadow mb-4">
         <div class="card-header py-3">
             <h6 class="m-0 font-weight-bold text-primary">Daftar Penyewaan</h6>
@@ -87,26 +86,45 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($penyewaan as $item)
+                        @forelse ($baris as $item)
                             <tr>
-                                <td>{{ $penyewaan->firstItem() + $loop->index }}</td>
-                                <td>{{ $item->pelanggan->nama }}</td>
-                                <td>{{ $item->komputer->nama_pc }}</td>
-                                <td>{{ $item->waktu_mulai->format('d/m/Y H:i') }}</td>
-                                <td>{{ $item->waktu_selesai->format('d/m/Y H:i') }}</td>
-                                <td>{{ $item->durasi_jam }} jam</td>
-                                <td>Rp {{ number_format($item->total_biaya, 0, ',', '.') }}</td>
+                                <td>{{ $baris->firstItem() + $loop->index }}</td>
                                 <td>
-                                    @if ($item->status === 'berjalan')
+                                    {{ $item->pelanggan }}
+                                    @if ($item->jenis === 'booking')
+                                        <br><small class="text-muted">pemesan online</small>
+                                    @endif
+                                </td>
+                                <td>{{ $item->pc }}</td>
+                                <td>{{ $item->mulai->format('d/m/Y H:i') }}</td>
+                                <td>{{ $item->selesai->format('d/m/Y H:i') }}</td>
+                                <td>{{ $item->durasi }} jam</td>
+                                <td>Rp {{ number_format($item->biaya, 0, ',', '.') }}</td>
+                                <td>
+                                    @if ($item->status === 'booking')
+                                        <span class="badge badge-warning">Booking</span>
+                                    @elseif ($item->status === 'berjalan')
                                         <span class="badge badge-primary">Berjalan</span>
                                     @else
                                         <span class="badge badge-secondary">Selesai</span>
                                     @endif
                                 </td>
                                 <td>
-                                    @if ($item->status === 'berjalan')
-                                        <form action="{{ route('admin.penyewaan.selesai', $item) }}" method="POST"
-                                            class="d-inline" onsubmit="return confirm('Akhiri penyewaan sekarang?')">
+                                    @if ($item->jenis === 'booking' && $item->status === 'booking')
+                                        <form action="{{ route('admin.booking.aktifkan', $item->id) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-primary btn-sm">Mulai</button>
+                                        </form>
+                                        <form action="{{ route('admin.booking.batal', $item->id) }}" method="POST"
+                                            class="d-inline" onsubmit="return confirm('Batalkan booking ini?')">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-danger btn-sm">Batalkan</button>
+                                        </form>
+                                    @elseif ($item->status === 'berjalan')
+                                        <form action="{{ $item->jenis === 'booking' ? route('admin.booking.selesai', $item->id) : route('admin.penyewaan.selesai', $item->id) }}"
+                                            method="POST" class="d-inline" onsubmit="return confirm('Akhiri penyewaan sekarang?')">
                                             @csrf
                                             @method('PATCH')
                                             <button type="submit" class="btn btn-success btn-sm">Selesai</button>
@@ -125,7 +143,7 @@
                 </table>
             </div>
 
-            {{ $penyewaan->links() }}
+            {{ $baris->links() }}
         </div>
     </div>
 @endsection

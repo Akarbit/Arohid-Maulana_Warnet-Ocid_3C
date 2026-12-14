@@ -3,27 +3,72 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Booking;
 use App\Models\Komputer;
 use App\Models\Pelanggan;
 use App\Models\Penyewaan;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class PenyewaanController extends Controller
 {
-    // Form "Mulai Penyewaan" + daftar penyewaan
-    public function index()
+    public function index(Request $request)
     {
         $pelanggan = Pelanggan::orderBy('nama')->get();
         $komputer  = Komputer::where('status', 'tersedia')->orderBy('nama_pc')->get();
-        $penyewaan = Penyewaan::with(['pelanggan', 'komputer'])
-            ->orderByDesc('id')
-            ->paginate(10);
 
-        return view('admin.penyewaan.index', compact('pelanggan', 'komputer', 'penyewaan'));
+        $baris = collect();
+
+        foreach (Penyewaan::with(['pelanggan', 'komputer'])->get() as $p) {
+            $baris->push((object) [
+                'jenis'     => 'sewa',
+                'id'        => $p->id,
+                'pelanggan' => $p->pelanggan->nama,
+                'pc'        => $p->komputer->nama_pc,
+                'mulai'     => $p->waktu_mulai,
+                'selesai'   => $p->waktu_selesai,
+                'durasi'    => $p->durasi_jam,
+                'biaya'     => $p->total_biaya,
+                'status'    => $p->status,
+            ]);
+        }
+
+        $booking = Booking::with(['user', 'komputer'])
+            ->where('status', '!=', 'dibatalkan')
+            ->get();
+
+        foreach ($booking as $b) {
+            $baris->push((object) [
+                'jenis'     => 'booking',
+                'id'        => $b->id,
+                'pelanggan' => $b->user->name,
+                'pc'        => $b->komputer->nama_pc,
+                'mulai'     => $b->status === 'menunggu' ? $b->waktu_datang : $b->waktu_mulai,
+                'selesai'   => $b->waktu_selesai,
+                'durasi'    => $b->durasi_jam,
+                'biaya'     => $b->total_bayar,
+                'status'    => $b->status === 'menunggu' ? 'booking' : $b->status,
+            ]);
+        }
+
+        $baris = $baris->sortBy(fn ($r) => [
+            $r->status === 'booking' ? 0 : 1,
+            $r->status === 'booking' ? $r->mulai->timestamp : -$r->mulai->timestamp,
+        ])->values();
+
+        $halaman = (int) $request->query('page', 1);
+        $baris = new LengthAwarePaginator(
+            $baris->forPage($halaman, 10)->values(),
+            $baris->count(),
+            10,
+            $halaman,
+            ['path' => $request->url()]
+        );
+
+        return view('admin.penyewaan.index', compact('pelanggan', 'komputer', 'baris'));
     }
 
-    // Mulai sewa: hitung biaya, simpan, ubah status komputer jadi "dipakai"
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -33,7 +78,6 @@ class PenyewaanController extends Controller
         ]);
 
         $berhasil = DB::transaction(function () use ($data) {
-            // lockForUpdate: mencegah dua admin menyewa PC yang sama bersamaan
             $komputer = Komputer::lockForUpdate()->find($data['komputer_id']);
 
             if (! $komputer || $komputer->status !== 'tersedia') {
@@ -63,7 +107,6 @@ class PenyewaanController extends Controller
             ->with('success', 'Penyewaan berhasil dimulai.');
     }
 
-    // Akhiri sewa: status selesai, PC kembali tersedia
     public function selesai(Penyewaan $penyewaan)
     {
         if ($penyewaan->status === 'berjalan') {

@@ -12,13 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
-    /**
-     * Checkout keranjang:
-     *  - buat 1 penjualan (nota) + detail per paket
-     *  - buat 1 booking per item keranjang (status "menunggu")
-     *  - KURANGI STOK paket
-     * Semua dalam satu transaksi: kalau satu langkah gagal, semuanya dibatalkan.
-     */
     public function store()
     {
         $items = Keranjang::items();
@@ -29,13 +22,11 @@ class CheckoutController extends Controller
 
         try {
             $penjualan = DB::transaction(function () use ($items) {
-                // lockForUpdate: dua pembeli tidak bisa merebut PC / stok yang sama bersamaan
                 $komputer = Komputer::whereIn('id', $items->pluck('komputer')->pluck('id')->unique()->all())
                     ->lockForUpdate()->get()->keyBy('id');
                 $paket = Paket::whereIn('id', $items->pluck('paket')->pluck('id')->unique()->all())
                     ->lockForUpdate()->get()->keyBy('id');
 
-                // Jumlah booking per paket: [paket_id => jumlah]
                 $butuh = $items->countBy(fn ($i) => $i['paket']->id);
 
                 foreach ($butuh as $paketId => $jumlah) {
@@ -92,7 +83,6 @@ class CheckoutController extends Controller
                         'subtotal' => $p->harga * $jumlah,
                     ]);
 
-                    // Stok di database berkurang -> admin melihat stok terbaru di halaman Paket
                     $p->decrement('stok', $jumlah);
                 }
 

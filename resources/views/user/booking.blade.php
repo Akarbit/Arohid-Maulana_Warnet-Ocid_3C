@@ -13,7 +13,6 @@
         <h3 class="font-weight-bold text-gray-800 mb-1">Booking PC</h3>
         <p class="text-muted mb-4">Pilih tipe PC, komputer, paket, lalu jam kedatanganmu. Sesi dimulai saat kamu datang dan lapor ke admin.</p>
 
-        {{-- Langkah 1: tipe PC (GET, tanpa JavaScript) --}}
         <div class="card shadow-sm mb-4">
             <div class="card-header font-weight-bold">1. Pilih Tipe PC</div>
             <div class="card-body">
@@ -30,7 +29,6 @@
             <form action="{{ route('keranjang.tambah') }}" method="POST">
                 @csrf
 
-                {{-- Langkah 2: komputer --}}
                 <div class="card shadow-sm mb-4">
                     <div class="card-header font-weight-bold">2. Pilih Komputer</div>
                     <div class="card-body">
@@ -66,7 +64,6 @@
                     </div>
                 </div>
 
-                {{-- Langkah 3: paket --}}
                 <div class="card shadow-sm mb-4">
                     <div class="card-header font-weight-bold">3. Pilih Paket Durasi</div>
                     <div class="card-body">
@@ -94,7 +91,6 @@
                     </div>
                 </div>
 
-                {{-- Langkah 4: jam datang --}}
                 <div class="card shadow-sm mb-4">
                     <div class="card-header font-weight-bold">4. Jam Kedatangan</div>
                     <div class="card-body">

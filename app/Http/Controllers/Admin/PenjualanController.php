@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class PenjualanController extends Controller
 {
-    // Daftar penjualan + cari (no. nota / nama / email pembeli) + filter tanggal
     public function index(Request $request)
     {
         $query = Penjualan::query()
@@ -28,7 +27,6 @@ class PenjualanController extends Controller
             ->when($request->dari, fn ($q, $tgl) => $q->whereDate('created_at', '>=', $tgl))
             ->when($request->sampai, fn ($q, $tgl) => $q->whereDate('created_at', '<=', $tgl));
 
-        // Total pendapatan mengikuti filter yang sedang aktif
         $totalPendapatan = (clone $query)->where('status', '!=', 'Dibatalkan')->sum('total_bayar');
 
         $penjualan = $query->with('user')

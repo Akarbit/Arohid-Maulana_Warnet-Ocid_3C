@@ -7,11 +7,6 @@ use App\Models\Paket;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
-/**
- * Keranjang booking berbasis SESSION.
- * Satu item = satu booking (1 PC + 1 paket + jam datang).
- * Struktur: 'keranjang' => [ 'kunci' => ['komputer_id'=>, 'paket_id'=>, 'waktu_datang'=>], ... ]
- */
 class Keranjang
 {
     public const KEY = 'keranjang';
@@ -44,10 +39,6 @@ class Keranjang
         session([self::KEY => $cart]);
     }
 
-    /**
-     * Item lengkap: model komputer, model paket, jam datang & rencana selesai.
-     * Item yang PC / paketnya sudah dihapus admin otomatis dibuang.
-     */
     public static function items()
     {
         $cart = self::raw();
@@ -93,7 +84,6 @@ class Keranjang
         return (int) self::items()->sum('harga');
     }
 
-    /** Apakah PC yang sama sudah ada di keranjang pada rentang waktu yang beririsan? */
     public static function bentrok(int $komputerId, Carbon $awal, Carbon $akhir): bool
     {
         return self::items()->contains(function ($i) use ($komputerId, $awal, $akhir) {

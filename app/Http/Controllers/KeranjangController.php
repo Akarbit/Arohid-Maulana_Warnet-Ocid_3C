@@ -19,7 +19,6 @@ class KeranjangController extends Controller
         return view('user.keranjang', compact('items', 'total'));
     }
 
-    // Tambah satu booking (PC + paket + jam datang) ke keranjang
     public function tambah(Request $request)
     {
         $data = $request->validate([
@@ -51,7 +50,6 @@ class KeranjangController extends Controller
             return back()->withInput()->withErrors(['paket_id' => 'Paket tidak cocok dengan tipe PC yang dipilih.']);
         }
 
-        // Stok paket dihitung bersama item yang sudah ada di keranjang
         $sudahDiKeranjang = Keranjang::items()->where('paket.id', $paket->id)->count();
         if ($paket->stok < $sudahDiKeranjang + 1) {
             return back()->withInput()->withErrors(['paket_id' => "Stok {$paket->nama_paket} tidak cukup (sisa {$paket->stok})."]);

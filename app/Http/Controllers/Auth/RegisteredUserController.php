@@ -18,11 +18,6 @@ class RegisteredUserController extends Controller
         return view('auth.register');
     }
 
-    /**
-     * Registrasi publik SELALU membuat akun ber-role "user".
-     * Role tidak diambil dari input form, jadi tidak bisa dipalsukan.
-     * Akun admin hanya dibuat lewat seeder / database.
-     */
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
@@ -36,7 +31,7 @@ class RegisteredUserController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'no_hp'    => $request->no_hp,
-            'password' => $request->password, // di-hash otomatis oleh cast 'hashed' pada Model User
+            'password' => $request->password,
             'role'     => 'user',
         ]);
 
