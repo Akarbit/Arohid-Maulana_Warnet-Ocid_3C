@@ -94,16 +94,7 @@ class Booking extends Model
             $penjualan = Penjualan::lockForUpdate()->find($booking->penjualan_id);
             $detail = $penjualan->details()->where('paket_id', $booking->paket_id)->first();
 
-            if ($detail) {
-                if ($detail->qty <= 1) {
-                    $detail->delete();
-                } else {
-                    $detail->update([
-                        'qty' => $detail->qty - 1,
-                        'subtotal' => $detail->subtotal - $booking->total_bayar,
-                    ]);
-                }
-            }
+        
 
             $sisa = max(0, $penjualan->total_bayar - $booking->total_bayar);
             $penjualan->update([
