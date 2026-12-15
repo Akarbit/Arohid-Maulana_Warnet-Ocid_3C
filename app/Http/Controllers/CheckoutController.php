@@ -76,6 +76,8 @@ class CheckoutController extends Controller
                 foreach ($butuh as $paketId => $jumlah) {
                     $p = $paket->get($paketId);
 
+                      
+
                     $penjualan->details()->create([
                         'paket_id' => $p->id,
                         'qty'      => $jumlah,
@@ -83,7 +85,7 @@ class CheckoutController extends Controller
                         'subtotal' => $p->harga * $jumlah,
                     ]);
 
-                    $p->decrement('stok', $jumlah);
+                    Paket::where('id', $p->id)->decrement('stok', $jumlah);
                 }
 
                 return $penjualan;
