@@ -39,7 +39,7 @@
                         <tr>
                             <th>Nota</th>
                             <th>Pembeli</th>
-                            <th>Email</th>
+                            <th>Email / No. HP</th>
                             <th>Jumlah Item</th>
                             <th>Total Bayar</th>
                             <th>Status</th>
@@ -50,15 +50,32 @@
                     <tbody>
                         @forelse ($penjualan as $item)
                             <tr>
-                                <td>#{{ $item->id }}</td>
-                                <td>{{ $item->user->name ?? '-' }}</td>
-                                <td>{{ $item->user->email ?? '-' }}</td>
-                                <td>{{ $item->details_count }}</td>
-                                <td>Rp {{ number_format($item->total_bayar, 0, ',', '.') }}</td>
-                                <td><span class="badge badge-{{ $item->status === 'Dibatalkan' ? 'danger' : 'success' }}">{{ $item->status }}</span></td>
-                                <td>{{ $item->created_at->format('d/m/Y H:i') }}</td>
                                 <td>
-                                    <a href="{{ route('admin.penjualan.show', $item) }}" class="btn btn-info btn-sm">Detail</a>
+                                    {{ $item->kode }}
+                                    @if ($item->jenis === 'langsung')
+                                        <br><small class="text-muted">sewa langsung</small>
+                                    @endif
+                                </td>
+                                <td>{{ $item->pembeli }}</td>
+                                <td>{{ $item->kontak }}</td>
+                                <td>{{ $item->item }}</td>
+                                <td>Rp {{ number_format($item->total, 0, ',', '.') }}</td>
+                                <td>
+                                    @if ($item->status === 'Dibatalkan')
+                                        <span class="badge badge-danger">{{ $item->status }}</span>
+                                    @elseif ($item->status === 'Berjalan')
+                                        <span class="badge badge-primary">{{ $item->status }}</span>
+                                    @else
+                                        <span class="badge badge-success">{{ $item->status }}</span>
+                                    @endif
+                                </td>
+                                <td>{{ $item->waktu->format('d/m/Y H:i') }}</td>
+                                <td>
+                                    @if ($item->url)
+                                        <a href="{{ $item->url }}" class="btn btn-info btn-sm">Detail</a>
+                                    @else
+                                        -
+                                    @endif
                                 </td>
                             </tr>
                         @empty

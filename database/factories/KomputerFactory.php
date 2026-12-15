@@ -18,7 +18,6 @@ class KomputerFactory extends Factory
             ]),
             'harga_per_jam' => fake()->randomElement([5000, 8000, 10000, 15000]),
             'status' => 'tersedia',
-            ,
         ];
     }
 }

@@ -27,11 +27,14 @@ class DashboardController extends Controller
 
         $sah = Penjualan::where('status', '!=', 'Dibatalkan');
 
-        $totalPenjualan     = (clone $sah)->count();
-        $pendapatan         = (int) (clone $sah)->sum('total_bayar');
+        $totalPenjualan     = (clone $sah)->count() + Penyewaan::count();
+        $pendapatan         = (int) (clone $sah)->sum('total_bayar') + (int) Penyewaan::sum('total_biaya');
         $pendapatanBulanIni = (int) (clone $sah)->whereYear('created_at', now()->year)
             ->whereMonth('created_at', now()->month)
-            ->sum('total_bayar');
+            ->sum('total_bayar')
+            + (int) Penyewaan::whereYear('waktu_mulai', now()->year)
+                ->whereMonth('waktu_mulai', now()->month)
+                ->sum('total_biaya');
 
         $stokMenipis = Paket::where('stok', '<=', 5)->orderBy('stok')->take(5)->get();
 

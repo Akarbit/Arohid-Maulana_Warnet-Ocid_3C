@@ -53,7 +53,8 @@ class ProfileController extends Controller
             return back()->with('error', 'Selesaikan atau batalkan booking yang masih aktif sebelum menghapus akun.');
         }
 
-        Auth::logout();
+      Auth::logout();
+      $user->forceDelete();
 
         $user->forceFill([
             'email' => "terhapus{$user->id}@akun.invalid",
