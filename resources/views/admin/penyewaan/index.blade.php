@@ -3,32 +3,39 @@
 @section('title', 'Manajemen Penyewaan')
 
 @section('content')
+    @include('admin._tab-transaksi')
+
     <div class="card shadow mb-4">
         <div class="card-header py-3">
-            <h6 class="m-0 font-weight-bold text-primary">Mulai Penyewaan</h6>
+            <h6 class="m-0 font-weight-bold text-primary">Mulai Penyewaan (pelanggan datang langsung)</h6>
         </div>
         <div class="card-body">
-            @if ($pelanggan->isEmpty() || $komputer->isEmpty())
+            @if ($komputer->isEmpty())
                 <div class="alert alert-warning">
-                    Tambahkan pelanggan dan pastikan ada komputer berstatus Tersedia sebelum memulai penyewaan.
+                    Belum ada komputer berstatus Tersedia untuk disewakan.
                 </div>
             @endif
 
             <form action="{{ route('admin.penyewaan.store') }}" method="POST">
                 @csrf
 
-                <div class="form-group">
-                    <label for="pelanggan_id">Pelanggan</label>
-                    <select id="pelanggan_id" name="pelanggan_id"
-                        class="form-control @error('pelanggan_id') is-invalid @enderror">
-                        <option value="">-- Pilih pelanggan --</option>
-                        @foreach ($pelanggan as $p)
-                            <option value="{{ $p->id }}" @selected(old('pelanggan_id') == $p->id)>{{ $p->nama }}</option>
-                        @endforeach
-                    </select>
-                    @error('pelanggan_id')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="nama_pelanggan">Nama Pelanggan</label>
+                        <input type="text" id="nama_pelanggan" name="nama_pelanggan" value="{{ old('nama_pelanggan') }}"
+                            class="form-control @error('nama_pelanggan') is-invalid @enderror" placeholder="Nama pelanggan">
+                        @error('nama_pelanggan')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="no_hp">Nomor HP (opsional)</label>
+                        <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp') }}"
+                            class="form-control @error('no_hp') is-invalid @enderror" placeholder="08xxxxxxxxxx">
+                        @error('no_hp')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
                 </div>
 
                 <div class="form-group">

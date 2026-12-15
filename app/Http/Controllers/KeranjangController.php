@@ -8,6 +8,7 @@ use App\Models\Paket;
 use App\Support\Keranjang;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class KeranjangController extends Controller
 {
@@ -16,7 +17,12 @@ class KeranjangController extends Controller
         $items = Keranjang::items();
         $total = $items->sum('harga');
 
-        return view('user.keranjang', compact('items', 'total'));
+        $booking = Booking::with(['komputer.tipePc', 'paket'])
+            ->where('user_id', Auth::id())
+            ->orderByDesc('waktu_datang')
+            ->paginate(5);
+
+        return view('user.keranjang', compact('items', 'total', 'booking'));
     }
 
     public function tambah(Request $request)

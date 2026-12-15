@@ -14,23 +14,13 @@
             @endif
 
             <div class="mt-auto">
-                @guest
-                    <a href="{{ route('login') }}" class="btn btn-outline-primary btn-block">
-                        Masuk untuk booking
+                @if ($item->stok > 0)
+                    <a href="{{ route('booking.create', ['paket' => $item->id]) }}" class="btn btn-primary btn-block">
+                        <i class="fas fa-calendar-check"></i> Booking Paket Ini
                     </a>
-                @endguest
-
-                @auth
-                    @if (Auth::user()->isAdmin())
-                        <button class="btn btn-secondary btn-block" disabled>Akun admin tidak dapat membeli</button>
-                    @elseif ($item->stok > 0)
-                        <a href="{{ route('booking.create', ['paket' => $item->id]) }}" class="btn btn-primary btn-block">
-                            <i class="fas fa-calendar-check"></i> Booking Paket Ini
-                        </a>
-                    @else
-                        <button class="btn btn-secondary btn-block" disabled>Stok habis</button>
-                    @endif
-                @endauth
+                @else
+                    <button class="btn btn-secondary btn-block" disabled>Stok habis</button>
+                @endif
             </div>
         </div>
     </div>

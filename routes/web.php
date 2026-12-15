@@ -4,7 +4,6 @@ use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KomputerController;
 use App\Http\Controllers\Admin\PaketController;
-use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PenjualanController;
 use App\Http\Controllers\Admin\PenyewaanController;
 use App\Http\Controllers\BookingController;
@@ -17,15 +16,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'beranda'])->name('beranda');
-Route::get('/paket', [HomeController::class, 'katalog'])->name('paket.katalog');
 
 Route::get('/dashboard', function () {
     return Auth::user()->isAdmin()
         ? redirect()->route('admin.dashboard')
-        : redirect()->route('beranda');
+        : redirect()->route('paket.katalog');
 })->middleware('auth')->name('dashboard');
 
 Route::middleware(['auth', 'role:user'])->group(function () {
+    Route::get('/paket', [HomeController::class, 'katalog'])->name('paket.katalog');
     Route::get('/booking', [BookingController::class, 'create'])->name('booking.create');
 
     Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
@@ -34,7 +33,6 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
-    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{penjualan}', [PesananController::class, 'show'])->name('pesanan.show');
     Route::patch('/pesanan/booking/{booking}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');
 });
@@ -43,8 +41,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('komputer', KomputerController::class);
-    Route::resource('pelanggan', PelangganController::class)->except('show');
-
     Route::resource('paket', PaketController::class)->except('show');
 
     Route::resource('penyewaan', PenyewaanController::class)->only(['index', 'store']);

@@ -26,7 +26,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended(route('admin.dashboard', absolute: false));
         }
 
-        return redirect()->intended(route('beranda', absolute: false));
+        return redirect()->intended(route('paket.katalog', absolute: false));
     }
 
     public function destroy(Request $request): RedirectResponse

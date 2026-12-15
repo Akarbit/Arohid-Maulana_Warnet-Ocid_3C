@@ -5,20 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Paket;
 use App\Models\TipePc;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
     public function beranda()
     {
-        $paketPilihan = Paket::with('tipePc')
-            ->where('stok', '>', 0)
-            ->latest()
-            ->take(3)
-            ->get();
+        if (Auth::check()) {
+            return Auth::user()->isAdmin()
+                ? redirect()->route('admin.dashboard')
+                : redirect()->route('paket.katalog');
+        }
 
-        $tipePc = TipePc::withCount('komputer')->orderBy('nama_tipe_pc')->get();
+        $tipePc = TipePc::orderBy('nama_tipe_pc')->get();
 
-        return view('user.beranda', compact('paketPilihan', 'tipePc'));
+        return view('user.beranda', compact('tipePc'));
     }
 
     public function katalog(Request $request)

@@ -3,7 +3,6 @@ namespace Database\Seeders;
 
 use App\Models\Komputer;
 use App\Models\Paket;
-use App\Models\Pelanggan;
 use App\Models\Penjualan;
 use App\Models\TipePc;
 use App\Models\User;
@@ -27,7 +26,6 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
             'role' => 'user',
             'no_hp' => '089876543210',
-            'poin' => 50,
         ]);
 
         $reguler = TipePc::create(['nama_tipe_pc' => 'Reguler']);
@@ -35,8 +33,6 @@ class DatabaseSeeder extends Seeder
         $gaming  = TipePc::create(['nama_tipe_pc' => 'Gaming Pro']);
 
         Komputer::factory()->count(15)->create();
-
-        Pelanggan::factory()->count(15)->create();
 
         $p1 = Paket::create(['tipe_pc_id' => $reguler->id, 'nama_paket' => 'Reguler 1 Jam', 'durasi_jam' => 1, 'harga' => 5000, 'stok' => 25]);
         $p2 = Paket::create(['tipe_pc_id' => $reguler->id, 'nama_paket' => 'Reguler Paket 3 Jam', 'durasi_jam' => 3, 'harga' => 13000, 'stok' => 20]);

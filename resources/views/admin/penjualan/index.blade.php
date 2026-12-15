@@ -3,6 +3,8 @@
 @section('title', 'Penjualan')
 
 @section('content')
+    @include('admin._tab-transaksi')
+
     <div class="row mb-4">
         <div class="col-md-6 col-xl-4">
             <div class="card border-left-success shadow py-2">

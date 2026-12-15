@@ -81,6 +81,6 @@
             </div>
         @endif
 
-        <a href="{{ route('pesanan.index') }}" class="btn btn-secondary">Kembali</a>
+        <a href="{{ route('keranjang.index') }}" class="btn btn-secondary">Kembali ke Keranjang</a>
     </section>
 @endsection

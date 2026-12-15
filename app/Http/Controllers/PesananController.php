@@ -8,16 +8,6 @@ use Illuminate\Support\Facades\Auth;
 
 class PesananController extends Controller
 {
-    public function index()
-    {
-        $booking = Booking::with(['komputer.tipePc', 'paket'])
-            ->where('user_id', Auth::id())
-            ->orderByDesc('waktu_datang')
-            ->paginate(10);
-
-        return view('user.pesanan.index', compact('booking'));
-    }
-
     public function show(Penjualan $penjualan)
     {
         abort_unless($penjualan->user_id === Auth::id(), 403);

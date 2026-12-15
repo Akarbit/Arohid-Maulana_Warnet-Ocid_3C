@@ -18,7 +18,6 @@ class User extends Authenticatable
         'password',
         'role',
         'no_hp',
-        'poin',
     ];
     public function isAdmin(): bool {
     return $this->role === 'admin';

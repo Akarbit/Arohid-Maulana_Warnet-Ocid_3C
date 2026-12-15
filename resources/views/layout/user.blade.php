@@ -3,124 +3,120 @@
 
 <head>
     <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>@yield('title', 'Beranda') - Warnet Ocid</title>
+    <title>@yield('title', 'Katalog Paket') - Warnet Ocid</title>
 
     <link href="{{ asset('assetsAdmin/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
     <link href="{{ asset('assetsAdmin/css/sb-admin-2.min.css') }}" rel="stylesheet">
 
     <style>
-        body { background: #f8f9fc; }
-        .hero {
-            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
-            color: #fff; padding: 80px 0;
-        }
-        .hero h1 { font-weight: 800; }
+        #content .container { max-width: 100%; padding-left: 0; padding-right: 0; }
         .kartu-paket { transition: transform .15s, box-shadow .15s; }
         .kartu-paket:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1.5rem rgba(58, 59, 69, .2) !important; }
         .kartu-paket img { height: 170px; object-fit: cover; }
-        footer.site-footer { background: #fff; border-top: 1px solid #e3e6f0; }
     </style>
 </head>
 
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary shadow">
-        <div class="container">
-            <a class="navbar-brand font-weight-bold" href="{{ route('beranda') }}">
-                <i class="fas fa-desktop mr-1"></i> WARNET OCID
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('paket.katalog') }}">
+                <div class="sidebar-brand-icon rotate-n-15">
+                    <i class="fas fa-desktop"></i>
+                </div>
+                <div class="sidebar-brand-text mx-3">WARNET <sup>OCID</sup></div>
             </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menuUtama"
-                aria-controls="menuUtama" aria-expanded="false" aria-label="Menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
 
-            <div class="collapse navbar-collapse" id="menuUtama">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item {{ request()->routeIs('beranda') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('beranda') }}">Beranda</a>
-                    </li>
-                    <li class="nav-item {{ request()->routeIs('paket.katalog') ? 'active' : '' }}">
-                        <a class="nav-link" href="{{ route('paket.katalog') }}">Paket Billing</a>
-                    </li>
-                    @if (! Auth::check() || ! Auth::user()->isAdmin())
-                        <li class="nav-item {{ request()->routeIs('booking.create') ? 'active' : '' }}">
-                            <a class="nav-link" href="{{ Auth::check() ? route('booking.create') : route('login') }}">Booking PC</a>
-                        </li>
+            <hr class="sidebar-divider my-0">
+            <div class="sidebar-heading mt-3">Menu Utama</div>
+
+            <li class="nav-item {{ request()->routeIs('paket.katalog', 'booking.*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('paket.katalog') }}">
+                    <i class="fas fa-fw fa-th-large"></i>
+                    <span>Katalog Paket</span>
+                </a>
+            </li>
+
+            <li class="nav-item {{ request()->routeIs('keranjang.*', 'pesanan.*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('keranjang.index') }}">
+                    <i class="fas fa-fw fa-shopping-cart"></i>
+                    <span>Keranjang</span>
+                    @php($jumlahKeranjang = \App\Support\Keranjang::jumlah())
+                    @if ($jumlahKeranjang > 0)
+                        <span class="badge badge-warning">{{ $jumlahKeranjang }}</span>
                     @endif
-                    @auth
-                        @if (! Auth::user()->isAdmin())
-                            <li class="nav-item {{ request()->routeIs('pesanan.*') ? 'active' : '' }}">
-                                <a class="nav-link" href="{{ route('pesanan.index') }}">Booking Saya</a>
-                            </li>
-                        @endif
-                    @endauth
-                </ul>
+                </a>
+            </li>
 
-                <ul class="navbar-nav ml-auto align-items-lg-center">
-                    @guest
-                        <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Masuk</a></li>
-                        <li class="nav-item ml-lg-2">
-                            <a class="btn btn-light btn-sm" href="{{ route('register') }}">Daftar</a>
-                        </li>
-                    @endguest
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline">
+                <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            </div>
+        </ul>
 
-                    @auth
-                        @if (! Auth::user()->isAdmin())
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('keranjang.index') }}">
-                                    <i class="fas fa-shopping-cart"></i> Keranjang
-                                    @php($jumlahKeranjang = \App\Support\Keranjang::jumlah())
-                                    @if ($jumlahKeranjang > 0)
-                                        <span class="badge badge-warning">{{ $jumlahKeranjang }}</span>
-                                    @endif
-                                </a>
-                            </li>
-                        @endif
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="menuAkun" role="button"
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                <i class="fas fa-user-circle"></i> {{ Auth::user()->name }}
+                                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ Auth::user()->name }}</span>
+                                <i class="fas fa-user-circle fa-lg text-gray-500"></i>
                             </a>
-                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="menuAkun">
-                                <a class="dropdown-item" href="{{ route('profile.edit') }}">Profil Saya</a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                                <a class="dropdown-item" href="{{ route('profile.edit') }}">
+                                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profil
+                                </a>
                                 <div class="dropdown-divider"></div>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
-                                    <button type="submit" class="dropdown-item">Logout</button>
+                                    <button type="submit" class="dropdown-item">
+                                        <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Logout
+                                    </button>
                                 </form>
                             </div>
                         </li>
-                    @endauth
-                </ul>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    @if (session('success'))
+                        <div class="alert alert-success alert-dismissible fade show auto-dismiss" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+                        </div>
+                    @endif
+
+                    @yield('content')
+                </div>
             </div>
+
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto">
+                    <div class="copyright text-center my-auto">
+                        <span>Copyright &copy; Warnet Ocid 2026</span>
+                    </div>
+                </div>
+            </footer>
         </div>
-    </nav>
-
-    <div class="container mt-3">
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show auto-dismiss" role="alert">
-                {{ session('success') }}
-                <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
-            </div>
-        @endif
-        @if (session('error'))
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                {{ session('error') }}
-                <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
-            </div>
-        @endif
     </div>
-
-    @yield('content')
-
-    <footer class="site-footer mt-5 py-4 text-center text-muted small">
-        &copy; Warnet Ocid 2026. Sewa PC dan beli paket billing dengan mudah.
-    </footer>
 
     <script src="{{ asset('assetsAdmin/vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assetsAdmin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assetsAdmin/js/sb-admin-2.min.js') }}"></script>
     <script>
         $(function () {
             setTimeout(function () { $('.auto-dismiss').alert('close'); }, 4000);

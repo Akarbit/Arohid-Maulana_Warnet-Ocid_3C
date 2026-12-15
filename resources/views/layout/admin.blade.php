@@ -34,70 +34,20 @@
             </li>
 
             <hr class="sidebar-divider">
-            <div class="sidebar-heading">Master Data</div>
+            <div class="sidebar-heading">Menu Utama</div>
 
-            <li class="nav-item {{ request()->routeIs('admin.komputer.*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('admin.komputer.index') }}">
-                    <i class="fas fa-fw fa-desktop"></i>
-                    <span>Data Komputer</span>
-                </a>
-            </li>
-
-            <li class="nav-item {{ request()->routeIs('admin.paket.*') ? 'active' : '' }}">
+            <li class="nav-item {{ request()->routeIs('admin.paket.*', 'admin.komputer.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('admin.paket.index') }}">
                     <i class="fas fa-fw fa-box-open"></i>
-                    <span>Paket Billing</span>
+                    <span>Data Master</span>
                 </a>
             </li>
 
-            <li class="nav-item {{ request()->routeIs('admin.pelanggan.*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('admin.pelanggan.index') }}">
-                    <i class="fas fa-fw fa-users"></i>
-                    <span>Data Pelanggan</span>
-                </a>
-            </li>
-
-            <hr class="sidebar-divider">
-            <div class="sidebar-heading">Transaksi</div>
-
-            <li class="nav-item {{ request()->routeIs('admin.penyewaan.*') ? 'active' : '' }}">
+            <li class="nav-item {{ request()->routeIs('admin.penyewaan.*', 'admin.penjualan.*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('admin.penyewaan.index') }}">
-                    <i class="fas fa-fw fa-play-circle"></i>
-                    <span>Penyewaan</span>
-                </a>
-            </li>
-            <li class="nav-item {{ request()->routeIs('admin.penjualan.*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('admin.penjualan.index') }}">
                     <i class="fas fa-fw fa-cash-register"></i>
-                    <span>Penjualan</span>
+                    <span>Transaksi</span>
                 </a>
-            </li>
-
-            <hr class="sidebar-divider">
-            <div class="sidebar-heading">Akun</div>
-
-            <li class="nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                <a class="nav-link" href="{{ route('profile.edit') }}">
-                    <i class="fas fa-fw fa-user-cog"></i>
-                    <span>Profil Saya</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('beranda') }}" target="_blank">
-                    <i class="fas fa-fw fa-external-link-alt"></i>
-                    <span>Lihat Website</span>
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="nav-link btn btn-link w-100 text-left border-0 bg-transparent">
-                        <i class="fas fa-fw fa-sign-out-alt"></i>
-                        <span>Logout</span>
-                    </button>
-                </form>
             </li>
 
             <hr class="sidebar-divider d-none d-md-block">

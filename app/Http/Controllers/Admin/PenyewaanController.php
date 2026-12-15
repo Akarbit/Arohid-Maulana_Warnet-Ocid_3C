@@ -15,7 +15,6 @@ class PenyewaanController extends Controller
 {
     public function index(Request $request)
     {
-        $pelanggan = Pelanggan::orderBy('nama')->get();
         $komputer  = Komputer::where('status', 'tersedia')->orderBy('nama_pc')->get();
 
         $baris = collect();
@@ -66,15 +65,16 @@ class PenyewaanController extends Controller
             ['path' => $request->url()]
         );
 
-        return view('admin.penyewaan.index', compact('pelanggan', 'komputer', 'baris'));
+        return view('admin.penyewaan.index', compact('komputer', 'baris'));
     }
 
     public function store(Request $request)
     {
         $data = $request->validate([
-            'pelanggan_id' => 'required|exists:pelanggan,id',
-            'komputer_id'  => 'required|exists:komputer,id',
-            'durasi'       => 'required|integer|min:1|max:24',
+            'nama_pelanggan' => 'required|string|max:100',
+            'no_hp'          => 'nullable|string|max:20',
+            'komputer_id'    => 'required|exists:komputer,id',
+            'durasi'         => 'required|integer|min:1|max:24',
         ]);
 
         $berhasil = DB::transaction(function () use ($data) {
@@ -84,8 +84,13 @@ class PenyewaanController extends Controller
                 return false;
             }
 
+            $pelanggan = Pelanggan::firstOrCreate([
+                'nama'  => $data['nama_pelanggan'],
+                'no_hp' => $data['no_hp'] ?? null,
+            ]);
+
             Penyewaan::create([
-                'pelanggan_id'  => $data['pelanggan_id'],
+                'pelanggan_id'  => $pelanggan->id,
                 'komputer_id'   => $komputer->id,
                 'durasi_jam'    => $data['durasi'],
                 'waktu_mulai'   => now(),
